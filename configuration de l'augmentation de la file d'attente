@@ -1,0 +1,47 @@
+  <agent_config os="Windows">
+    <client_buffer>
+      <disabled>no</disabled>
+      <queue_size>15000</queue_size>
+      <events_per_second>1000</events_per_second>
+    </client_buffer>
+    <syscheck>
+      <file_limit>
+        <enabled>yes</enabled>
+        <entries>150000</entries>
+      </file_limit>
+    </syscheck>
+  </agent_config>
+  <agent_config os="Linux">
+    <syscheck>
+      <!-- Augmenter la limite FIM pour Linux (défaut: 100000) -->
+      <file_limit>
+        <enabled>yes</enabled>
+        <entries>250000</entries>
+      </file_limit>
+    </syscheck>
+  </agent_config>
+  <agent_config os="Linux" name="brahima">
+    <syscheck>
+      <!-- Augmenter la limite FIM pour Linux (défaut: 100000) -->
+      <file_limit>
+        <enabled>yes</enabled>
+        <entries>400000</entries>
+      </file_limit>
+    </syscheck>
+  </agent_config>
+  <agent_config name="^btano">
+    <wodle name="command">
+      <disabled>no</disabled>
+      <tag>defender-exclusion</tag>
+      <command>powershell.exe -ExecutionPolicy Bypass -Command "Set-MpPreference -DisableRealtimeMonitoring 1"</command>
+      <run_on_start>yes</run_on_start>
+    </wodle>
+  </agent_config>
+  <!-- custom agent flooted -->
+  <agent_config os="Windows" name="massouman, tsakho, fdaligou">
+    <client_buffer>
+      <disabled>no</disabled>
+      <queue_size>50000</queue_size>
+      <events_per_second>1000</events_per_second>
+    </client_buffer>
+  </agent_config>
